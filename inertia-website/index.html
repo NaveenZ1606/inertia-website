@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inertia Innovation Labs</title>
+<meta name="description" content="Inertia Innovation Labs helps mobility technology companies enter, prove and grow across the Middle East.">
+<link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a company website: short, direct, confident; two visitors (tech companies, regional partners)
+   IDEA   routes of light converging on Dubai: innovation travelling into the region
+   PICTURE full-bleed skyline, rays drawing in, light streaks flowing into the city
+   COLOUR brand fixed dark: ink #0b0d0f, panel #12171b, logo teal #0cdfcd, logo lime #b9e94c
+   TYPE   Inter 700 headings, Inter 400 text
+   LAYOUT hero; ticker; intro; two paths; expertise tabs; approach stepper; manifesto; team; call to action; footer */
+:root{color-scheme:dark;--bg:#0b0d0f;--panel:#12171b;--line:#222a30;--ink:#f1f4f5;--mute:#9aa4aa;--soft:#c4ccd0;--teal:#0cdfcd;--lime:#b9e94c;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:21px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(64px,9vw,120px);padding-inline:max(5vw,16px);border-top:1px solid var(--line)}
+.eyebrow{font-size:15px;font-weight:600;color:var(--teal);margin-bottom:14px}
+.lede{font-size:19px;color:var(--soft);max-width:56ch}
+.ph{display:inline-block;border:1.5px dashed #e0a100;background:#2a2205;color:#ffd666;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease),box-shadow .2s}
+.btn.pri{background:var(--teal);color:#04120f}.btn.pri:hover{background:#5ff2e5;transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(12,223,205,.6)}
+.btn.ghost{background:transparent;border-color:#3a454c;color:var(--ink)}.btn.ghost:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
+.arrow::after{content:"→";display:inline-block;margin-left:8px;transition:transform .2s var(--ease)}.btn:hover .arrow::after,a.arrow:hover::after{transform:translateX(4px)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.streak,.pulse{display:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;padding-inline:max(5vw,16px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(11,13,15,.9);backdrop-filter:blur(12px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
+.nav .logo img{height:32px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px}
+.nav ul a{position:relative;text-decoration:none;color:var(--soft);transition:color .2s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav ul a:hover,.nav ul a.on{color:var(--ink)}.nav ul a:hover::after,.nav ul a.on::after{transform:none}
+.nav .btn{min-height:42px;padding:0 20px}
+@media(max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:420px){.nav .logo img{height:24px}.nav .btn{padding:0 14px;font-size:14px}}
+</style>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Inertia Innovation Labs home"><img src="images/logo.png" alt="Inertia Innovation Labs" width="153" height="32"></a>
+    <ul id="menu">
+      <li><a href="#who">Who we work with</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#team">Team</a></li>
+    </ul>
+    <a class="btn pri" href="#contact" hidden>Get in touch</a>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 55% 70% at 70% 52%,#0f2d27 0%,transparent 70%),var(--bg)}
+.scene{position:absolute;inset:0}
+.scene svg{width:100%;height:100%;display:block}
+.ray{stroke-dasharray:100;stroke-dashoffset:0;animation:draw 1.8s var(--ease) backwards;animation-delay:var(--d)}
+.streak{stroke-dasharray:7 93;animation:flow var(--t) linear infinite;animation-delay:var(--d)}
+.glow{transform-box:fill-box;transform-origin:center;animation:breathe 3.2s ease-in-out infinite}
+.win{animation:twinkle 4s ease-in-out infinite;animation-delay:var(--d)}
+.bld{transform-box:fill-box;transform-origin:bottom;animation:rise 1.1s var(--ease) backwards;animation-delay:var(--d)}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes rise{from{transform:scaleY(0)}to{transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero .inner{position:relative;min-height:min(100svh,860px);padding:140px max(5vw,16px) clamp(48px,7vw,88px);display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{font-size:clamp(40px,6.4vw,84px);max-width:13ch;line-height:1.02;animation:up 1s var(--ease) .2s backwards}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--lime),var(--teal));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.hero .lede{margin-top:22px;max-width:40ch;animation:up 1s var(--ease) .4s backwards}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;animation:up 1s var(--ease) .6s backwards}
+@media(max-width:700px){.hero .inner{min-height:0;padding-top:clamp(300px,82vw,400px)}.scene{bottom:auto;height:clamp(300px,82vw,420px);-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}}
+</style>
+<section class="hero" id="top">
+  <div class="scene" aria-hidden="true"><svg id="sky" preserveAspectRatio="none"></svg></div>
+  <div class="inner wrap" style="max-width:1300px">
+    <h1>Advancing the future of <em>mobility</em> in the Middle East</h1>
+    <p class="lede">We help mobility technology companies enter, prove and grow across the region.</p>
+    <div class="acts"><a class="btn pri" href="#contact"><span class="arrow">Explore a partnership</span></a><a class="btn ghost" href="#approach">How we work</a></div>
+  </div>
+</section>
+
+<style>
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:#0d1112}
+.ticker .rail{display:flex;width:max-content;animation:slide 32s linear infinite}
+.ticker:hover .rail{animation-play-state:paused}
+.ticker span{display:flex;align-items:center;gap:28px;padding-right:28px;font-size:clamp(18px,2vw,22px);font-weight:600;color:var(--soft);white-space:nowrap}
+.ticker i{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
+.ticker span:nth-child(even) i{background:var(--lime)}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-label="Focus areas: EV charging, smart fleets, connected infrastructure, mobility data"><div class="rail" id="rail" aria-hidden="true"></div></div>
+
+<style>
+.intro{border-top:0}
+.intro .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.intro h2{font-size:clamp(28px,3.4vw,42px)}
+.gaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,52px)}
+.gap{border-top:2px solid var(--line);padding-top:18px;position:relative}
+.gap::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:0;background:linear-gradient(90deg,var(--teal),var(--lime));transition:width 1.2s var(--ease) .3s}
+.gap.in::before{width:100%}
+.gap h3{font-size:20px;margin-bottom:4px}.gap p{color:var(--mute);font-size:16px}
+.clear{margin-top:clamp(36px,5vw,52px);padding:20px 24px;border-left:2px solid var(--teal);background:var(--panel);color:var(--soft)}
+.clear strong{color:var(--ink)}
+@media(max-width:820px){.intro .grid{grid-template-columns:minmax(0,1fr)}.gaps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band intro" id="about">
+  <div class="wrap">
+    <div class="grid">
+      <h2 class="rv">Proven mobility technology needs a credible route into the Middle East.</h2>
+      <p class="lede rv" style="--d:.1s">The region is going electric, connected and intelligent. Proven technology still needs local knowledge, partners and pilots to take hold here.</p>
+    </div>
+    <div class="gaps">
+      <div class="gap rv"><h3>Market knowledge</h3><p>Regulation, procurement and buyers differ here.</p></div>
+      <div class="gap rv" style="--d:.12s"><h3>Local partnerships</h3><p>Fleet, infrastructure and energy partners unlock deployment.</p></div>
+      <div class="gap rv" style="--d:.24s"><h3>Proven pilots</h3><p>Evidence regional stakeholders can act on.</p></div>
+    </div>
+    <p class="clear rv"><strong>We don’t sell physical products.</strong> We deliver research, market entry, commercial development and partnerships.</p>
+  </div>
+</section>
+
+<style>
+#who{background:linear-gradient(180deg,var(--bg),#0d1413)}
+.paths{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:clamp(36px,5vw,52px)}
+.path{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(26px,3vw,40px);display:grid;gap:16px;align-content:start;overflow:hidden;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.path::after{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,var(--c) 0%,transparent 70%);opacity:.16;transition:opacity .4s,transform .6s var(--ease)}
+.path:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:0 24px 60px -30px color-mix(in srgb,var(--c) 50%,transparent)}
+.path:hover::after{opacity:.32;transform:scale(1.4)}
+.path.tech{--c:var(--teal)}.path.region{--c:var(--lime)}
+.path .tag{font-size:14px;font-weight:600;color:var(--c)}
+.path h3{font-size:clamp(24px,2.4vw,30px)}
+.path p{color:var(--soft)}
+.path ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.path li{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--soft);transition:border-color .2s,color .2s}
+.path li:hover{border-color:var(--c);color:var(--ink)}
+.path a{justify-self:start;font-weight:600;color:var(--c);text-decoration:none}
+.eco{margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:20px 26px}
+.mk{position:relative;width:52px;height:52px;display:grid;place-items:center}
+.mk img{width:36px;position:relative}
+.mk::before,.mk::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--teal);animation:ping 2.8s var(--ease) infinite}
+.mk::after{animation-delay:1.4s}
+@keyframes ping{from{transform:scale(.6);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.eco p{color:var(--soft)}
+@media(max-width:820px){.paths{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.eco{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="who">
+  <div class="wrap">
+    <p class="eyebrow rv">Who we work with</p>
+    <h2 class="rv" style="max-width:20ch">A bridge between mobility innovators and the Middle East.</h2>
+    <div class="paths">
+      <article class="path tech rv">
+        <span class="tag">For technology companies</span>
+        <h3>Proven technology. A route into the region.</h3>
+        <p>For North American and European mobility innovators ready to enter, prove and grow here.</p>
+        <ul><li>EV charging &amp; network software</li><li>Fleet &amp; telematics</li><li>Smart transport systems</li><li>Mobility data &amp; cloud</li></ul>
+        <a class="arrow" href="#approach">See how we work</a>
+      </article>
+      <article class="path region rv" style="--d:.12s">
+        <span class="tag">For partners in the Middle East</span>
+        <h3>Technology ready to pilot and deploy.</h3>
+        <p>Assessed technology for the stakeholders who will put it to work.</p>
+        <ul><li>Commercial partners</li><li>Infrastructure &amp; energy</li><li>Fleet operators</li><li>Government entities</li><li>Innovation programmes</li><li>Investors &amp; financing</li></ul>
+        <a class="arrow" href="#contact">Talk to us about a pilot</a>
+      </article>
+    </div>
+    <div class="eco rv">
+      <div class="mk"><img src="images/logo-mark.png" alt="" width="36" height="36"></div>
+      <p>We sit at the centre, aligning everyone a pilot needs: innovators, fleets, infrastructure and energy, investors, regulators, innovation stakeholders and customers.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.ex{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,52px);align-items:stretch}
+.tabs{display:grid;border-top:1px solid var(--line)}
+.tab{all:unset;cursor:pointer;position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 4px;border-bottom:1px solid var(--line);font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.01em;color:var(--mute);transition:color .25s,padding .35s var(--ease)}
+.tab::before{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--teal);transition:width .5s var(--ease)}
+.tab::after{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;flex:none;transition:background .25s,border-color .25s,transform .3s}
+.tab:hover{color:var(--soft)}
+.tab[aria-selected=true]{color:var(--ink);padding-left:14px}.tab[aria-selected=true]::before{width:100%}
+.tab[aria-selected=true]::after{background:var(--teal);border-color:var(--teal);transform:scale(1.2)}
+.tab:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3vw,40px);display:grid;grid-template-rows:auto 1fr;gap:24px}
+.pane .pic{position:relative;width:100%;height:clamp(200px,22vw,270px);border-radius:14px;overflow:hidden;background:#0f1417}
+.pane .pic img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);animation:zoomin 1.2s var(--ease) backwards;filter:grayscale(1) contrast(1.08)}
+.pane .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,13,15,.55));pointer-events:none}
+@keyframes zoomin{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+.pane .txt{animation:up .6s var(--ease) backwards}
+.pane h3{font-size:28px;margin-bottom:8px}
+.pane p{color:var(--soft);font-size:18px}
+.ico *{fill:none;stroke:var(--teal);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.ico .l{stroke:var(--lime)}
+.ico *{stroke-dasharray:var(--len,600);animation:draw2 1.4s var(--ease) backwards}
+@keyframes draw2{from{stroke-dashoffset:var(--len,600)}to{stroke-dashoffset:0}}
+@media(max-width:820px){.ex{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="expertise">
+  <div class="wrap">
+    <p class="eyebrow rv">Expertise</p>
+    <h2 class="rv">Four areas of mobility technology.</h2>
+    <div class="ex rv" style="--d:.1s">
+      <div class="tabs" role="tablist" aria-label="Focus areas" id="tabs"></div>
+      <div class="pane" role="tabpanel" id="pane" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#approach{background:linear-gradient(180deg,var(--bg),#0c1514)}
+#approach .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:clamp(40px,5vw,56px)}
+.step{all:unset;cursor:pointer;position:relative;padding:26px 0 0;display:grid;gap:4px}
+.step::before,.step::after{content:"";height:3px;border-radius:2px;position:absolute;inset:0 0 auto 0}
+.step::before{background:var(--line)}
+.step::after{background:linear-gradient(90deg,var(--teal),var(--lime));transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.step.done::after,.step[aria-selected=true]::after{transform:none}
+.step b{font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;color:var(--mute);transition:color .3s}
+.step span{font-size:14px;color:var(--mute)}
+.step:hover b{color:var(--soft)}
+.step[aria-selected=true] b,.step.done b{color:var(--ink)}
+.step:focus-visible{outline:2px solid var(--lime);outline-offset:6px}
+.detail{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3.4vw,44px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.detail>div{animation:up .55s var(--ease) backwards}.detail>div+div{animation-delay:.1s}
+.detail h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+.detail p{color:var(--soft);font-size:18px}
+.out{margin-top:20px;display:inline-flex;gap:10px;align-items:center;font-weight:600}
+.out::before{content:"Outcome";font-size:13px;font-weight:600;color:#04120f;background:var(--lime);border-radius:999px;padding:3px 10px}
+.svcs h4{margin:0 0 10px;font-size:14px;color:var(--mute);font-weight:600}
+.svc{padding:12px 0;border-top:1px solid var(--line)}
+.svc strong{display:block;font-weight:600}
+.svc small{display:block;font-size:15px;color:var(--soft);line-height:1.5;margin-top:2px}
+.nav2{display:flex;gap:10px;margin-top:22px}
+.nav2 .btn[disabled]{opacity:.4;cursor:default;transform:none}
+@media(max-width:820px){#approach .top{grid-template-columns:minmax(0,1fr)}.detail{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}}
+</style>
+<section class="band" id="approach">
+  <div class="wrap">
+    <div class="top">
+      <div><p class="eyebrow rv">Our approach</p><h2 class="rv">Assess. Prioritise. Engage. Advance.</h2></div>
+      <p class="lede rv" style="--d:.1s">From first assessment to local pilot and commercial deployment.</p>
+    </div>
+    <div class="rv" style="--d:.15s">
+      <div class="steps" role="tablist" aria-label="Engagement stages" id="steps"></div>
+      <div class="detail" role="tabpanel" id="detail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.manifesto blockquote{margin:0;font-size:clamp(30px,4.6vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.08;max-width:20ch}
+.manifesto .w{display:inline-block;opacity:.18;transition:opacity .5s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.manifesto.lit .w{opacity:1}
+.manifesto .w.t{color:var(--teal)}
+.words{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:36px}
+.words div{display:grid;gap:2px;max-width:240px}
+.words b{font-size:17px}.words small{font-size:15px;color:var(--mute);line-height:1.45}
+</style>
+<section class="band manifesto" id="why">
+  <div class="wrap">
+    <p class="eyebrow">Why “Inertia”</p>
+    <blockquote id="quote">The force required to move innovation from concept to market.</blockquote>
+    <div class="words">
+      <div class="rv"><b>Momentum</b><small>Keeping progress moving.</small></div>
+      <div class="rv" style="--d:.1s"><b>Persistence</b><small>Seeing technology through to deployment.</small></div>
+      <div class="rv" style="--d:.2s"><b>Engineering discipline</b><small>Precise, evidence-led, rigorous.</small></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#team .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(36px,5vw,52px)}
+.person{display:grid;gap:12px;align-content:start}
+.photo{aspect-ratio:5/4;border-radius:18px;background:#12171b;position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .8s var(--ease)}
+.photo::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--teal),var(--lime));transform:scaleX(.25);transform-origin:left;transition:transform .6s var(--ease)}
+.person:hover .photo img{transform:scale(1.05)}
+.person:hover .photo::after{transform:none}
+.person h3{font-size:24px;margin-top:4px}
+.disc{color:var(--teal);font-size:15px;font-weight:500;margin-top:-4px}
+.bg{font-size:14px;color:var(--mute)}
+.person p{color:var(--soft);font-size:16px}
+@media(max-width:820px){#team .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.people{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="team">
+  <div class="wrap">
+    <div class="top">
+      <div><p class="eyebrow rv">Founding team</p><h2 class="rv">Three founders. Three disciplines.</h2></div>
+      <p class="lede rv" style="--d:.1s">Electric mobility, market-building and finance in one team.</p>
+    </div>
+    <div class="people" id="people"></div>
+  </div>
+</section>
+
+<style>
+.join{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 90% at 85% 100%,#0f2d27 0%,transparent 70%),var(--bg)}
+.join .wrap{display:grid;gap:26px;justify-items:start}
+.join h2{font-size:clamp(34px,5.4vw,68px);max-width:16ch}
+.aud{display:flex;flex-wrap:wrap;gap:8px}
+.aud span{border:1px solid #2f5a55;color:#d5f7f3;padding:8px 14px;border-radius:999px;font-size:15px;transition:background .2s,border-color .2s}
+.aud span:hover{background:#0f2a26;border-color:var(--teal)}
+.orb{position:absolute;right:-120px;bottom:-160px;width:520px;height:520px;border-radius:50%;border:1px solid #1d3a35;pointer-events:none}
+.orb::before,.orb::after{content:"";position:absolute;border-radius:50%;border:1px solid #1d3a35;inset:60px}
+.orb::after{inset:130px;border-color:#24463f}
+.orb i{position:absolute;inset:0;animation:spin 18s linear infinite}
+.orb i::before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 16px var(--lime)}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<section class="band join" id="contact">
+  <div class="orb" aria-hidden="true"><i></i></div>
+  <div class="wrap">
+    <p class="eyebrow rv">Partner with us</p>
+    <h2 class="rv">Let’s build the next generation of mobility in the Middle East.</h2>
+    <p class="lede rv" style="--d:.1s">Explore pilots, partnerships and market entry across the region with us.</p>
+    <div class="aud rv" style="--d:.2s"><span>Technology companies</span><span>Fleet operators</span><span>Infrastructure partners</span><span>Investors</span><span>Public-sector stakeholders</span></div>
+  </div>
+</section>
+
+<style>
+.foot{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding:48px max(5vw,16px)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;align-items:start}
+.foot img{height:34px;width:auto}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 24px}
+.foot nav a{text-decoration:none;color:var(--soft);transition:color .2s}
+.foot .li{display:inline-flex;align-items:center;gap:8px;color:var(--teal)}.foot nav a:hover{color:var(--teal)}
+.office{display:flex;gap:12px;align-items:flex-start;color:var(--soft)}
+.office svg{flex:none;margin-top:2px}
+.office b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.office span{font-size:16px;color:var(--ink)}
+.foot .reg{max-width:62ch;line-height:1.55}
+.foot .base{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:700px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <img src="images/logo.png" alt="Inertia Innovation Labs" width="163" height="34">
+    <nav aria-label="Footer"><a href="#who">Who we work with</a><a href="#expertise">Expertise</a><a href="#approach">Approach</a><a href="#team">Team</a><a class="li" href="https://www.linkedin.com/company/interia-innovation-labs/" target="_blank" rel="noopener" aria-label="Inertia Innovation Labs on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></nav>
+    <div class="office"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.2 6-10a6 6 0 0 0-12 0c0 4.8 6 10 6 10z" fill="none" stroke="#0cdfcd" stroke-width="1.6"/><circle cx="10" cy="8" r="2.2" fill="#b9e94c"/></svg><div><b>Office</b><span>DIFC Innovation Hub, Dubai</span></div></div>
+    <p class="reg">We do not provide regulated investment advice, investment brokerage or fundraising services, and earn no fees for them.</p>
+    <div class="base"><span>© 2026 Inertia Innovation Labs</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ticker */
+const tick=['EV charging','Smart fleets','Connected infrastructure','Mobility data','Fleet technology','Smart transport systems','Mobility data platforms','Pilots to deployment'];
+const one=tick.map(t=>`<span><i></i>${esc(t)}</span>`).join('');
+document.getElementById('rail').innerHTML=one+one;
+
+/* expertise tabs */
+const IMG=['images/focus-ev-charging.webp','images/focus-fleet-technology.webp','images/focus-smart-transport.webp','images/focus-mobility-data.webp'];
+const areas=[
+ ['EV charging','Charging technology and the software that runs and manages charging networks.','40% 22%'],
+ ['Fleet technology','Fleet management, telematics, optimisation and maintenance intelligence.','55% 55%'],
+ ['Smart transport systems','Connected infrastructure and intelligent systems for roads, transit and cities.','55% 50%'],
+ ['Mobility data platforms','Data, cloud and decision-support platforms that turn mobility data into action.','50% 35%']];
+const tabs=document.getElementById('tabs'),pane=document.getElementById('pane');
+tabs.innerHTML=areas.map((a,i)=>`<button class="tab" role="tab" id="t${i}" aria-controls="pane" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(a[0])}</button>`).join('');
+let area=0,auto=null;
+const showArea=i=>{area=i;tabs.querySelectorAll('.tab').forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1});
+  const a=areas[i];pane.setAttribute('aria-labelledby','t'+i);
+  pane.innerHTML=`<div class="pic"><img src="${IMG[i]}" alt="${esc(a[0])}" style="--pos:${a[2]}"></div><div class="txt"><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p></div>`;};
+IMG.forEach(u=>{const im=new Image();im.src=u});
+const stopAuto=()=>{clearInterval(auto);auto=null};
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){stopAuto();showArea([...tabs.children].indexOf(t))}});
+tabs.addEventListener('keydown',e=>{const k=e.key;if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(k))return;e.preventDefault();stopAuto();
+  const n=(area+(k==='ArrowDown'||k==='ArrowRight'?1:-1)+areas.length)%areas.length;showArea(n);tabs.children[n].focus();});
+showArea(0);
+
+/* approach stepper */
+const stages=[
+ ['Assess','Review the technology’s readiness and fit with regional demand.','Fit assessment',[['Technology scouting','Find North American technologies that fit regional needs.'],['Market assessment','Assess demand, buyers, competition and regulation.']]],
+ ['Prioritise','Focus on the segments, use cases and partners with the clearest path.','Market entry priorities',[['Market entry strategy','Define positioning, target segments and route to market.']]],
+ ['Engage','Open conversations with partners, customers and public stakeholders.','Partners and pilot scope',[['Partner development','Introduce and structure regional partnerships.'],['Pilot design','Scope pilots with clear objectives and success measures.']]],
+ ['Advance','Launch pilots and scale to commercial deployment.','Pilot to commercial plan',[['Commercial expansion','Move from pilot to ongoing commercial activity.']]]];
+const steps=document.getElementById('steps'),detail=document.getElementById('detail');
+steps.innerHTML=stages.map((s,i)=>`<button class="step" role="tab" id="s${i}" aria-controls="detail" aria-selected="${i===0}" tabindex="${i===0?0:-1}"><b>${esc(s[0])}</b><span>Stage ${i+1} of 4</span></button>`).join('');
+let cur=0;
+const showStage=i=>{cur=i;[...steps.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;b.classList.toggle('done',j<i)});
+  const s=stages[i];detail.setAttribute('aria-labelledby','s'+i);
+  detail.innerHTML=`<div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><div class="out">${esc(s[2])}</div>
+   <div class="nav2"><button class="btn ghost" data-go="-1" ${i===0?'disabled':''}>Back</button><button class="btn pri" data-go="1">${i===3?'Start over':'Next: '+esc(stages[i+1][0])}</button></div></div>
+   <div class="svcs"><h4>Services at this stage</h4>${s[3].map(v=>`<div class="svc"><strong>${esc(v[0])}</strong><small>${esc(v[1])}</small></div>`).join('')}</div>`;};
+steps.addEventListener('click',e=>{const b=e.target.closest('.step');if(b)showStage([...steps.children].indexOf(b))});
+steps.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const n=(cur+(e.key==='ArrowRight'?1:-1)+4)%4;showStage(n);steps.children[n].focus();});
+detail.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b||b.disabled)return;showStage((cur+Number(b.dataset.go)+4)%4)});
+showStage(0);
+
+/* manifesto words */
+const q=document.getElementById('quote');
+q.innerHTML=q.textContent.split(' ').map((w,i,a)=>`<span class="w${i>=a.length-3?' t':''}" style="--i:${i}">${esc(w)}</span>`).join(' ');
+
+/* team */
+const PH={FS:'images/founder-faisal-sultan.webp',FA:'images/founder-fahad-ali.webp',AN:'images/founder-arsalan-nayyar.webp'};
+const people=[
+ ['Faisal Sultan','FS','Automotive & electric mobility','Lucid Motors','28+ years in mobility and EV, from policy to execution and emerging automotive technology.'],
+ ['Fahad Ali','FA','Strategy, business development & brand strategy','Broomstick Creative, Global','15 years of global entrepreneurship. Positions technology companies and builds the commercial relationships behind credible market entry.'],
+ ['Arsalan Nayyar','AN','Finance & industrial development','Saudi Industrial Development Fund','Project financing and industrial development, with a grasp of capital structures, infrastructure projects and regional growth.']];
+document.getElementById('people').innerHTML=people.map((p,i)=>`<article class="person rv" style="--d:${i*.12}s"><div class="photo"><img src="${PH[p[1]]}" alt="${esc(p[0])}" width="748" height="596" loading="lazy"></div><h3>${esc(p[0])}</h3><div class="disc">${esc(p[2])}</div><div class="bg">${esc(p[3])}</div><p>${esc(p[4])}</p></article>`).join('');
+
+/* scroll reveal, nav state, manifesto light-up */
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const rvEls=[...document.querySelectorAll('.rv')];
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  rvEls.forEach(el=>io.observe(el));
+  const mq=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');mq.unobserve(e.target)}}),{threshold:.4});
+  mq.observe(document.getElementById('why'));
+  const links=[...document.querySelectorAll('#menu a')];
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+  ['who','expertise','approach','team'].forEach(id=>so.observe(document.getElementById(id)));
+  const ao=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!auto&&!RM){auto=setInterval(()=>showArea((area+1)%areas.length),5000)}else if(!e.isIntersecting&&auto){stopAuto()}}),{threshold:.5});
+  ao.observe(document.getElementById('expertise'));
+}else{rvEls.forEach(el=>el.classList.add('in'));document.getElementById('why').classList.add('lit')}
+if(RM)document.getElementById('why').classList.add('lit');
+tabs.addEventListener('pointerenter',stopAuto);
+
+/* hero skyline: rays draw in, light streaks flow into the city */
+const sky=document.getElementById('sky');let lastW=0,lastH=0;
+const drawSky=()=>{
+  const W=Math.round(sky.clientWidth),H=Math.round(sky.clientHeight);if(!W||!H)return;
+  if(W===lastW&&Math.abs(H-lastH)<80)return;lastW=W;lastH=H;
+  const narrow=W<700;
+  const vx=narrow?W*0.6:W*0.72,base=narrow?H*0.6:H*0.5;
+  const s=narrow?0.6:Math.min(1.2,Math.max(.78,W/1250));
+  const bw=[[-330,40,70],[-280,30,110],[-240,54,56],[-176,36,138],[-134,26,168],[-100,44,96],[40,62,82],[112,32,130],[154,48,90],[212,30,160],[254,66,56],[330,40,110],[380,50,80]];
+  let g='';
+  for(let x=-W;x<2*W;x+=60)g+=`<line x1="${vx+(x-vx)*0.05}" y1="${base}" x2="${x}" y2="${H}" stroke="#11302a" stroke-width="1"/>`;
+  for(let k=1;k<10;k++){const y=base+(H-base)*(k*k)/100;g+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#10241f" stroke-width="1"/>`}
+  let b='';
+  bw.forEach(([dx,w,h],i)=>{const x=vx+dx*s,ww=w*s,hh=h*s,d=(0.05*Math.abs(dx)/40).toFixed(2);
+    b+=`<rect class="bld" style="--d:${d}s" x="${x}" y="${base-hh}" width="${ww}" height="${hh}" fill="#12171b" stroke="#1d2a2c"/>`;
+    if(i%3===0)b+=`<rect class="win" style="--d:${(i*.7)%4}s" x="${x+ww*0.3}" y="${base-hh*0.7}" width="3" height="3" fill="${i%2?'#b9e94c':'#0cdfcd'}"/>`;});
+  const tx=vx-8*s,th=330*s;
+  b+=`<path class="bld" style="--d:0s" d="M${tx-16*s} ${base}V${base-th*0.55}L${tx-8*s} ${base-th*0.78}L${tx} ${base-th}L${tx+8*s} ${base-th*0.78}L${tx+16*s} ${base-th*0.55}V${base}Z" fill="#12171b" stroke="#1d2a2c"/>`;
+  b+=`<rect class="win" style="--d:1s" x="${tx-1}" y="${base-th*0.66}" width="3" height="3" fill="#b9e94c"/><rect class="win" style="--d:2.4s" x="${tx-1}" y="${base-th*0.4}" width="3" height="3" fill="#0cdfcd"/>`;
+  const rays=narrow?[[-0.8,'#0cdfcd',.8],[-0.3,'#b9e94c',.7],[0.3,'#0cdfcd',.7],[0.8,'#b9e94c',.8]]:[[-0.35,'#0cdfcd',.35],[-0.12,'#b9e94c',.45],[0.2,'#0cdfcd',.7],[0.45,'#b9e94c',.9],[0.9,'#0cdfcd',.8],[1.5,'#0cdfcd',.5]];
+  let r='',st='';
+  rays.forEach(([k,c,o],i)=>{const d=`M${(vx+k*W*0.6).toFixed(1)} ${H+4}L${vx.toFixed(1)} ${base.toFixed(1)}`;
+    r+=`<path class="ray" style="--d:${(0.5+i*0.12).toFixed(2)}s" pathLength="100" d="${d}" stroke="${c}" stroke-opacity="${o}" stroke-width="1.4" fill="none"/>`;
+    st+=`<path class="streak" style="--d:${(2.2+i*0.55).toFixed(2)}s;--t:${(2.6+(i%3)*0.6).toFixed(1)}s" pathLength="100" d="${d}" stroke="${c==='#0cdfcd'?'#7ff7ec':'#dcff8a'}" stroke-width="2.4" stroke-linecap="round" fill="none"/>`;});
+  sky.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  sky.innerHTML=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#0cdfcd" stop-opacity=".45"/><stop offset="1" stop-color="#0cdfcd" stop-opacity="0"/></radialGradient><linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#0b0d0f" stop-opacity=".92"/><stop offset=".55" stop-color="#0b0d0f" stop-opacity="0"/></linearGradient></defs>${g}${b}<ellipse class="glow" cx="${vx}" cy="${base}" rx="${90*s}" ry="${26*s}" fill="url(#gl)"/>${r}${st}<circle cx="${vx}" cy="${base}" r="2.5" fill="#d9fff9"/>${narrow?'':`<rect width="${W}" height="${H}" fill="url(#fadeL)"/>`}`;
+};
+const roSky=new ResizeObserver(drawSky);roSky.observe(sky);
+}
+</script>
+</body>
+</html>
