@@ -36,7 +36,13 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.streak,.pulse{display:none}}
+/* Reduce Motion: keep gentle fades, remove movement and looping effects */
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.streak,.pulse{display:none}
+.js .rv{transform:none;transition:opacity .6s ease;transition-delay:var(--d,0s)}
+.ticker .rail,.orb i,.glow,.win,.hero h1 em,.mk::before,.mk::after,.bld{animation:none!important}
+.hero h1,.hero .lede,.hero .acts,.ray,.pane .pic img,.pane .txt,.detail>div{animation-name:fade!important}
+.btn:hover,.path:hover,.path:hover::after,.person:hover .photo img,.btn:hover .arrow::after,a.arrow:hover::after{transform:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -51,8 +57,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
 .nav ul a{position:relative;text-decoration:none;color:var(--soft);transition:color .2s}
 .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .nav ul a:hover,.nav ul a.on{color:var(--ink)}.nav ul a:hover::after,.nav ul a.on::after{transform:none}
-.nav .btn{min-height:42px;padding:0 20px}
-@media(max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+.nav .btn{min-height:42px;padding:0 20px;display:none}
+@media(max-width:860px){.nav ul{display:none}.nav .btn{display:inline-flex;margin-left:auto}}
 @media(max-width:420px){.nav .logo img{height:24px}.nav .btn{padding:0 14px;font-size:14px}}
 </style>
 <header class="nav" id="nav">
@@ -64,7 +70,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
       <li><a href="#approach">Approach</a></li>
       <li><a href="#team">Team</a></li>
     </ul>
-    <a class="btn pri" href="#contact" hidden>Get in touch</a>
+    <a class="btn pri" href="#contact">Get in touch</a>
   </div>
 </header>
 
@@ -252,6 +258,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
 .nav2{display:flex;gap:10px;margin-top:22px}
 .nav2 .btn[disabled]{opacity:.4;cursor:default;transform:none}
 @media(max-width:820px){#approach .top{grid-template-columns:minmax(0,1fr)}.detail{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.detail{align-content:start}.detail>div:first-child{display:flex;flex-direction:column;align-items:flex-start;min-height:var(--h1,0)}.detail .nav2{margin-top:auto;padding-top:22px}}
 @media(max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}}
 </style>
 <section class="band" id="approach">
@@ -352,6 +359,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
 .foot .reg{max-width:62ch;line-height:1.55}
 .foot .base{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px}
 @media(max-width:700px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.orb{width:300px;height:300px;right:-150px;bottom:-150px;opacity:.6}.orb::before{inset:36px}.orb::after{inset:78px}}
+/* touch screens: a tap should not leave hover effects stuck on */
+@media(hover:none){
+.btn.pri:hover{background:var(--teal);transform:none;box-shadow:none}
+.btn.ghost:hover{border-color:#3a454c;color:var(--ink);transform:none}
+.btn:hover .arrow::after,a.arrow:hover::after{transform:none}
+.path:hover{transform:none;border-color:var(--line);box-shadow:none}
+.path:hover::after{opacity:.16;transform:none}
+.path li:hover{border-color:var(--line);color:var(--soft)}
+.person:hover .photo img{transform:none}
+.person:hover .photo::after{transform:scaleX(.25)}
+.aud span:hover{background:transparent;border-color:#2f5a55}
+.tab:hover{color:var(--mute)}.tab[aria-selected=true]:hover{color:var(--ink)}
+.step:hover b{color:var(--mute)}.step[aria-selected=true]:hover b,.step.done:hover b{color:var(--ink)}
+}
 </style>
 <footer class="foot">
   <div class="wrap">
@@ -367,6 +389,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PHONE=matchMedia('(max-width:820px)');
 
 /* ticker */
 const tick=['EV charging','Smart fleets','Connected infrastructure','Mobility data','Fleet technology','Smart transport systems','Mobility data platforms','Pilots to deployment'];
@@ -436,11 +459,27 @@ if('IntersectionObserver' in window){
   const links=[...document.querySelectorAll('#menu a')];
   const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
   ['who','expertise','approach','team'].forEach(id=>so.observe(document.getElementById(id)));
-  const ao=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!auto&&!RM){auto=setInterval(()=>showArea((area+1)%areas.length),5000)}else if(!e.isIntersecting&&auto){stopAuto()}}),{threshold:.5});
+  const ao=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!auto&&!RM&&!PHONE.matches){auto=setInterval(()=>showArea((area+1)%areas.length),5000)}else if(!e.isIntersecting&&auto){stopAuto()}}),{threshold:.5});
   ao.observe(document.getElementById('expertise'));
 }else{rvEls.forEach(el=>el.classList.add('in'));document.getElementById('why').classList.add('lit')}
 if(RM)document.getElementById('why').classList.add('lit');
 tabs.addEventListener('pointerenter',stopAuto);
+
+/* phones: keep the Expertise and Approach panels one height, so the page below them does not jump */
+let lockW=0;
+const lockHeights=()=>{
+  const w=innerWidth;if(w===lockW)return;lockW=w;
+  pane.style.minHeight='';detail.style.minHeight='';detail.style.removeProperty('--h1');
+  if(!PHONE.matches)return;
+  const a0=area,s0=cur;let ph=0,h1=0,dh=0;
+  areas.forEach((_,i)=>{showArea(i);ph=Math.max(ph,pane.offsetHeight)});
+  stages.forEach((_,i)=>{showStage(i);h1=Math.max(h1,detail.firstElementChild.offsetHeight)});
+  detail.style.setProperty('--h1',h1+'px');
+  stages.forEach((_,i)=>{showStage(i);dh=Math.max(dh,detail.offsetHeight)});
+  showArea(a0);showStage(s0);
+  pane.style.minHeight=ph+'px';detail.style.minHeight=dh+'px';};
+lockHeights();addEventListener('resize',lockHeights);
+if(document.fonts)document.fonts.ready.then(()=>{lockW=0;lockHeights()});
 
 /* hero skyline: rays draw in, light streaks flow into the city */
 const sky=document.getElementById('sky');let lastW=0,lastH=0;
